@@ -2,17 +2,17 @@
 import sys
 
 
-def covertnum(text: str) -> int:
+def convertnum(text: str) -> int:
     number: int = int(text)
     return number
 
 
-def create_array(length: int) -> list:
+def create_array() -> list[int]:
     convert_nb: list[int] = []
     for param in sys.argv[1:]:
         try:
-            convert_nb.append(covertnum(param))
-        except Exception:
+            convert_nb.append(convertnum(param))
+        except ValueError:
             print(f"Invalid parameter: '{param}'")
     return (convert_nb)
 
@@ -24,7 +24,7 @@ def main() -> None:
         print("No scores provided. Usage: python3 ft_score_analytics.py"
               " <score1> <score2> ...")
         return
-    num_list: list[int] = create_array(length)
+    num_list: list[int] = create_array()
 
     if len(num_list) == 0:
         print("No scores provided. Usage: python3 ft_score_analytics.py"
@@ -32,7 +32,7 @@ def main() -> None:
         return
 
     print(f"Scores processed: {num_list}")
-    print(f"Total Player: {len(num_list)}")
+    print(f"Total player: {len(num_list)}")
     print(f"Total score: {sum(num_list)}")
     print(f"Average score: {(sum(num_list)) / (len(num_list))}")
     print(f"High score: {max(num_list)}")
