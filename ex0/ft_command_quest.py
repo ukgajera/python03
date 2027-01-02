@@ -8,10 +8,12 @@ def main() -> None:
     print(f"Program name: {sys.argv[0]}")
     if length > 1:
         print(f"Arguments received: {length-1}")
+        nb = 1
+        for i in sys.argv[1:]:
+            print(f"Argument {nb}: {i}")
+            nb += 1
     else:
         print("No arguments provided!")
-    for i in range(1, length):
-        print(f"Argument {i}: {sys.argv[i]}")
     print(f"Total argument: {length}")
 
 
